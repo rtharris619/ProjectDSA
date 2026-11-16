@@ -3,7 +3,7 @@
 # backtracking.driver()
 
 # STRUCTY COURSE
-import structy.mixed.token_transform as structy
+import structy.scratch_pad as structy
 structy.driver()
 
 # ADVENT OF CODE CHALLENGES

@@ -1,4 +1,9 @@
+# Write a function, reverse_list, that takes in the head of a linked list as an argument.
+# The function should reverse the order of the nodes in the linked list in-place and return the new head of the reversed linked list.
+
+
 from structy.helpers.linked_list_helper import LinkedListNode as Node
+
 
 def reverse_list(head: Node):
     prev = None
@@ -12,6 +17,7 @@ def reverse_list(head: Node):
         current = next
     return prev
 
+
 def reverse_list_rec(head: Node, prev = None):
     if head is None:
         return prev
@@ -24,6 +30,7 @@ def traverse(head: Node):
     while current is not None:
         print(current.val)
         current = current.next
+
 
 def driver():
     a = Node("a")

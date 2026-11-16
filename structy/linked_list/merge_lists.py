@@ -1,4 +1,14 @@
+# Write a function, merge_lists, that takes in the head of two sorted linked lists as arguments.
+# The function should merge the two lists together into single sorted linked list.
+# The function should return the head of the merged linked list.
+
+# Do this in-place, by mutating the original Nodes.
+
+# You may assume that both input lists are non-empty and contain increasing sorted numbers.
+
+
 from structy.helpers.linked_list_helper import LinkedList, LinkedListNode as Node
+
 
 def merge_lists(head_1: Node, head_2: Node):
     dummy = Node(None)
@@ -22,6 +32,7 @@ def merge_lists(head_1: Node, head_2: Node):
 
     return dummy.next
 
+
 def merge_lists_rec(head_1: Node, head_2: Node):
     if head_1 is None and head_2 is None:
         return None
@@ -37,6 +48,7 @@ def merge_lists_rec(head_1: Node, head_2: Node):
         next_2 = head_2.next
         head_2.next = merge_lists_rec(head_1, next_2)
         return head_2
+
 
 def driver():
     a = Node(5)

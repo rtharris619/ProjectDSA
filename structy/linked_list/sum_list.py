@@ -1,4 +1,9 @@
+# Write a function, sum_list, that takes in the head of a linked list containing numbers as an argument.
+# The function should return the total sum of all values in the linked list.
+
+
 from structy.helpers.linked_list_helper import LinkedListNode as Node
+
 
 def sum_list(head: Node):
     total = 0
@@ -8,10 +13,12 @@ def sum_list(head: Node):
         current = current.next
     return total
 
+
 def sum_list_rec(head: Node):
     if head is None:
         return 0
     return head.val + sum_list_rec(head.next)
+
 
 def driver():
     a = Node(2)
