@@ -1,4 +1,11 @@
+# Write a function, is_univalue_list, that takes in the head of a linked list as an argument.
+# The function should return a boolean indicating whether or not the linked list contains exactly one unique value.
+
+# You may assume that the input list is non-empty.
+
+
 from structy.helpers.linked_list_helper import LinkedListNode as Node
+
 
 def is_univalue_list(head: Node):
     current = head
@@ -7,6 +14,7 @@ def is_univalue_list(head: Node):
             return False
         current = current.next
     return True
+
 
 def is_univalue_list_rec(head: Node):
 
@@ -20,6 +28,7 @@ def is_univalue_list_rec(head: Node):
     current = head
     return helper(current)
 
+
 def is_univalue_list_rec2(head: Node, prev_val = None):
     if head is None:
         return True
@@ -27,6 +36,15 @@ def is_univalue_list_rec2(head: Node, prev_val = None):
         return is_univalue_list_rec2(head.next, head.val)
     else:
         return False
+
+
+def is_univalue_list_rec3(root: Node, prev: Node):
+    if root is None:
+        return True
+    if prev and root.val != prev.val:
+        return False
+    return is_univalue_list_rec3(root.next, root)
+
 
 def driver():
     u = Node(2)

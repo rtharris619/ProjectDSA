@@ -1,4 +1,9 @@
+# Write a function, longest_streak, that takes in the head of a linked list as an argument.
+# The function should return the length of the longest consecutive streak of the same value within the list.
+
+
 from structy.helpers.linked_list_helper import LinkedListNode as Node
+
 
 def longest_streak(head: Node):
     max_streak = 0
@@ -18,6 +23,7 @@ def longest_streak(head: Node):
 
     return max_streak
 
+
 def longest_streak_rec(head: Node, current_streak = 0, max_streak = 0, prev_val = None):
     if head is None:
         return max_streak
@@ -28,6 +34,7 @@ def longest_streak_rec(head: Node, current_streak = 0, max_streak = 0, prev_val 
     if current_streak > max_streak:
         max_streak = current_streak
     return longest_streak_rec(head.next, current_streak, max_streak, head.val)
+
 
 def driver():
     a = Node(9)

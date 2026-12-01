@@ -1,4 +1,9 @@
+# Write a function, tree_includes, that takes in the root of a binary tree and a target value.
+# The function should return a boolean indicating whether or not the value is contained in the tree.
+
+
 from structy.helpers.binary_tree_helper import BinaryTreeNode as Node
+
 
 def tree_includes_rec(root: Node, target):
     if root is None:
@@ -6,6 +11,7 @@ def tree_includes_rec(root: Node, target):
     if root.val == target:
         return True
     return tree_includes_rec(root.left, target) or tree_includes_rec(root.right, target)
+
 
 from collections import deque
 def tree_includes(root: Node, target) -> bool:
@@ -21,6 +27,7 @@ def tree_includes(root: Node, target) -> bool:
         if current.right:
             queue.append(current.right)
     return False
+
 
 def driver():
     a = Node("a")

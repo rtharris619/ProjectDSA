@@ -1,79 +1,66 @@
-# Write a function, merge_lists, that takes in the head of two sorted linked lists as arguments.
-# The function should merge the two lists together into single sorted linked list.
-# The function should return the head of the merged linked list.
+# Write a function, all_tree_paths, that takes in the root of a binary tree.
+# The function should return a 2-Dimensional list where each subarray represents a root-to-leaf path in the tree.
 
-# Do this in-place, by mutating the original Nodes.
+# The order within an individual path must start at the root and end at the leaf,
+# but the relative order among paths in the outer list does not matter.
 
-# You may assume that both input lists are non-empty and contain increasing sorted numbers.
-
-
-from structy.helpers.linked_list_helper import LinkedList, LinkedListNode as Node
+# You may assume that the input tree is non-empty.
 
 
-def merge_lists(head_1, head_2):
-    dummy = Node(None)
-    tail = dummy
-    current_1 = head_1 # 5
-    current_2 = head_2 # 6
-
-    while current_1 and current_2:
-        if current_1.val < current_2.val:
-            tail.next = current_1
-            current_1 = current_1.next
-        else:
-            tail.next = current_2
-            current_2 = current_2.next
-        tail = tail.next
-
-    if current_1:
-        tail.next = current_1
-    if current_2:
-        tail.next = current_2
-
-    return dummy.next
+from structy.helpers.binary_tree_helper import BinaryTree, BinaryTreeNode as Node
+from math import inf
+from collections import deque
 
 
-def merge_lists_rec(head_1, head_2):
-    if head_1 is None and head_2 is None:
-        return None
-    if head_1 is None:
-        return head_2
-    if head_2 is None:
-        return head_1
-    if head_1.val < head_2.val:
-        next_1 = head_1.next
-        head_1.next = merge_lists_rec(next_1, head_2)
-        return head_1
-    else:
-        next_2 = head_2.next
-        head_2.next = merge_lists_rec(head_1, next_2)
-        return head_2
+def all_tree_paths(root):
+    results = _all_tree_paths(root)
+    for lst in results:
+        lst.reverse()
+    return results
+
+
+def _all_tree_paths(root):
+    if root is None:
+        return []
+    if root.left is None and root.right is None:
+        return [[ root.val ]]
+
+    all_paths = []
+    left_paths = _all_tree_paths(root.left)
+    for path in left_paths:
+        path.append(root.val)
+        all_paths.append(path)
+    right_paths = _all_tree_paths(root.right)
+    for path in right_paths:
+        path.append(root.val)
+        all_paths.append(path)
+    return all_paths
 
 
 def driver():
-    a = Node(5)
-    b = Node(7)
-    c = Node(10)
-    d = Node(12)
-    e = Node(20)
-    f = Node(28)
-    a.next = b
-    b.next = c
-    c.next = d
-    d.next = e
-    e.next = f
-    # 5 -> 7 -> 10 -> 12 -> 20 -> 28
+    a = Node('a')
+    b = Node('b')
+    c = Node('c')
+    d = Node('d')
+    e = Node('e')
+    f = Node('f')
 
-    q = Node(6)
-    r = Node(8)
-    s = Node(9)
-    t = Node(25)
-    q.next = r
-    r.next = s
-    s.next = t
-    # 6 -> 8 -> 9 -> 25
+    a.left = b
+    a.right = c
+    b.left = d
+    b.right = e
+    c.right = f
 
-    res = merge_lists_rec(a, q)
-    # 5 -> 6 -> 7 -> 8 -> 9 -> 10 -> 12 -> 20 -> 25 -> 28 
-    LinkedList().traverse(res)
+    #      a
+    #    /   \
+    #   b     c
+    #  / \     \
+    # d   e     f
 
+    res = all_tree_paths(a) # ->
+    # [ 
+    #   [ 'a', 'b', 'd' ], 
+    #   [ 'a', 'b', 'e' ], 
+    #   [ 'a', 'c', 'f' ] 
+    # ] 
+    print(res)

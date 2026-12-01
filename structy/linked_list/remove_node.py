@@ -1,4 +1,14 @@
+# Write a function, remove_node, that takes in the head of a linked list and a target value as arguments.
+# The function should delete the node containing the target value from the linked list and return the head of the resulting linked list.
+# If the target appears multiple times in the linked list, only remove the first instance of the target in the list.
+
+# Do this in-place.
+# You may assume that the input list is non-empty.
+# You may assume that the input list contains the target.
+
+
 from structy.helpers.linked_list_helper import LinkedList, LinkedListNode as Node
+
 
 def remove_node(head: Node, target_val) -> Node:
     if head.val == target_val:
@@ -15,6 +25,7 @@ def remove_node(head: Node, target_val) -> Node:
         current = current.next
     return head
 
+
 def remove_node_rec(head: Node, target_val) -> Node:
     if head is None:
         return None
@@ -22,6 +33,7 @@ def remove_node_rec(head: Node, target_val) -> Node:
        return head.next
     head.next = remove_node_rec(head.next, target_val)
     return head
+
 
 def driver():
     node1 = Node("h")

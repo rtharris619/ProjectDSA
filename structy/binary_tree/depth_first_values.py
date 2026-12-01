@@ -1,4 +1,9 @@
+# Write a function, depth_first_values, that takes in the root of a binary tree.
+# The function should return a list containing all values of the tree in depth-first order.
+
+
 from structy.helpers.binary_tree_helper import BinaryTreeNode as Node
+
 
 def depth_first_values(root: Node):
     if root is None:
@@ -15,12 +20,28 @@ def depth_first_values(root: Node):
             stack.append(current.left)
     return values
 
+
 def depth_first_values_rec(root: Node):
     if root is None:
         return []
     left_values = depth_first_values_rec(root.left)
     right_values = depth_first_values_rec(root.right)
     return [root.val] + left_values + right_values
+
+
+def depth_first_values_rec2(root):
+    res = []
+    _depth_first_values_rec2(root, res)
+    return res
+
+
+def _depth_first_values_rec2(root: Node, res: list):
+    if root is None:
+        return []
+    res.append(root.val)
+    _depth_first_values_rec2(root.left, res)
+    _depth_first_values_rec2(root.right, res)
+
 
 def driver():
     a = Node('a')

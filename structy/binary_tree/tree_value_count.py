@@ -1,10 +1,16 @@
+# Write a function, tree_value_count, that takes in the root of a binary tree and a target value.
+# The function should return the number of times that the target occurs in the tree.
+
+
 from structy.helpers.binary_tree_helper import BinaryTreeNode as Node
+
 
 def tree_value_count_rec(root: Node, target: int):
     if root is None:
         return 0
     match = 1 if root.val == target else 0
     return match + tree_value_count_rec(root.left, target) + tree_value_count_rec(root.right, target)
+
 
 def tree_value_count(root: Node, target: int):
     if root is None:
@@ -20,6 +26,7 @@ def tree_value_count(root: Node, target: int):
         if current.right:
             stack.append(current.right)
     return count
+
 
 def driver():
     a = Node(12)

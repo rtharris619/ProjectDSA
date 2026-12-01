@@ -1,4 +1,12 @@
+# Write a function, how_high, that takes in the root of a binary tree.
+# The function should return a number representing the height of the tree.
+
+# The height of a binary tree is defined as the maximal number of edges from the root node to any leaf node.
+# If the tree is empty, return -1.
+
+
 from structy.helpers.binary_tree_helper import BinaryTreeNode as Node
+
 
 def how_high_rec(root: Node):
     if root is None:
@@ -6,6 +14,7 @@ def how_high_rec(root: Node):
     left_side = how_high_rec(root.left)
     right_side = how_high_rec(root.right)
     return 1 + max(left_side, right_side)
+
 
 def how_high(root: Node):
     if root is None:
@@ -20,6 +29,7 @@ def how_high(root: Node):
         if node.right:
             stack.append((node.right, height + 1))
     return max_height
+
 
 def driver():
     a = Node('a')

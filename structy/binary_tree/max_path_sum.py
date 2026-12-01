@@ -1,5 +1,10 @@
+# Write a function, max_path_sum, that takes in the root of a binary tree that contains number values.
+# The function should return the maximum sum of any root to leaf path within the tree.
+# You may assume that the input tree is non-empty.
+
 from structy.helpers.binary_tree_helper import BinaryTreeNode as Node
 from math import inf
+
 
 def max_path_sum_rec(root: Node):
     if root is None:
@@ -9,6 +14,7 @@ def max_path_sum_rec(root: Node):
     left_max = max_path_sum_rec(root.left)
     right_max = max_path_sum_rec(root.right)
     return root.val + max(left_max, right_max)
+
 
 def driver():
     a = Node(3)
