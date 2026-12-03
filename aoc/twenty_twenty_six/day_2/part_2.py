@@ -50,21 +50,21 @@ def solve(program: str):
 
 
 def tests():
-    input = "rybryb"
+    input = "rvbyo"
     res = solve(input)
     print(res)
 
-    input = "vrvbvg"
-    res = solve(input)
-    print(res)
+    # input = "vrvbvg"
+    # res = solve(input)
+    # print(res)
 
-    input = "groovyyoyo"
-    res = solve(input)
-    print(res)
+    # input = "groovyyoyo"
+    # res = solve(input)
+    # print(res)
 
-    input = "roygbvroygbvroygbv"
-    res = solve(input)
-    print(res)
+    # input = "roygbvroygbvroygbv"
+    # res = solve(input)
+    # print(res)
 
 
 def solution():
@@ -74,5 +74,5 @@ def solution():
 
 
 def driver():
-    # tests()
-    solution()
+    tests()
+    # solution()
