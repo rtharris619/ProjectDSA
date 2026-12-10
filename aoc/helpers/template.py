@@ -13,7 +13,7 @@ def tests():
 
 
 def solution():
-    input = Input(Path(__file__).resolve().parent).extract_by_newline()
+    input = Input(Path(__file__).resolve().parent).extract()
     res = solve(input)
     print(res)
 

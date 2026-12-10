@@ -9,11 +9,11 @@ GROUND = "."
 def count_squares(row: int, col: int, forest: list[str]):
     # go left until you hit a tree
     moves: list[int] = []
-    mv = 0
+    move = 0
     for dc in range(col + 1, len(forest[row])):
-        mv += 1
+        move += 1
         if forest[row][dc] == TREE:
-            moves.append(mv)
+            moves.append(move)
 
     if len(moves) == 0:
         return 0
