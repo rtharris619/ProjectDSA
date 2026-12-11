@@ -7,5 +7,5 @@
 # structy.driver()
 
 # ADVENT OF CODE CHALLENGES
-import aoc.twenty_twenty_six.day_5.part_2 as aoc
+import aoc.twenty_twenty_six.day_7.part_1 as aoc
 aoc.driver()
