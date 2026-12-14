@@ -1,26 +1,34 @@
 from pathlib import Path
 from aoc.helpers.input import Input
-from math import inf
 
 
-def find(locations: dict, target_node):
+def find(locations: dict, current: str):
 
-    command, a, b = target_node
-    print(command, a, b)
+    command, *args = locations[current]
 
-    loc_a = locations[a]
-    loc_a_command = loc_a[0]
+    if command == "AT":
+        return args[0]
 
-    loc_b = locations[b]
-    loc_b_command = loc_b[0]
+    elif command == "BETWEEN":
+        a, b = args
+        res_a = find(locations, a)
+        res_b = find(locations, b)
+        result = (
+            (res_a[0] + res_b[0]) // 2,
+            (res_a[1] + res_b[1]) // 2
+        )
+        locations[current] = ("AT", result)
+        return result
 
-    if loc_a_command == "AT" and loc_b_command == "AT":
-        return (loc_a[1], loc_b[1])
-
-    if loc_b_command == "FROM":
-        find(locations, loc_b)
-
-    
+    else: # FROM
+        offset, b = args
+        res_b = find(locations, b)
+        result = (
+            res_b[0] + int(offset[0]), 
+            res_b[1] + int(offset[1])
+        )
+        locations[current] = ("AT", result)
+        return result
 
 
 def solve(instructions: list[str]):
@@ -31,7 +39,7 @@ def solve(instructions: list[str]):
         if "is at" in instruction:            
             node = elements[0]
             x, y = elements[-1].split(",")
-            locations[node] = ("AT", (x, y))
+            locations[node] = ("AT", (int(x), int(y)))
 
         elif "between" in instruction:
             a, b = (elements[-3], elements[-1])
@@ -41,9 +49,8 @@ def solve(instructions: list[str]):
             x, y = elements[-3].split(",")
             locations[elements[0]] = ("FROM", (x, y), elements[-1])
         
-    # print(coords)
-    shovel = locations["SHOVEL"]
-    find(locations, shovel)
+    x, y = find(locations, "SHOVEL")
+    return f"{int(x)},{int(y)}"
     
 
 def tests():
@@ -68,5 +75,5 @@ def solution():
 
 
 def driver():
-    tests()
-    # solution()
+    # tests()
+    solution()

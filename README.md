@@ -18,6 +18,7 @@ This project is designed for solving all sorts of algorithmic problems.
 
 - pip install networkx
 - pip install matplotlib
+- pip install numpy
 
 ### Running the Project
 
